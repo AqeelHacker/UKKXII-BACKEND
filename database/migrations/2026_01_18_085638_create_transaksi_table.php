@@ -13,19 +13,40 @@ return new class extends Migration
     {
         Schema::create('transaksi_detail', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_transaksi')->constrained('transaksi')->cascadeOnDelete();
-            $table->foreignId('id_menu')->constrained('menu')->cascadeOnDelete();
+
+            $table->foreignId('id_transaksi')
+                  ->constrained('transaksi')
+                  ->cascadeOnDelete();
+
+            $table->foreignId('id_menu')
+                  ->constrained('menu')
+                  ->cascadeOnDelete();
+
             $table->integer('qty');
+
+            // HARGA ASLI MENU
             $table->decimal('harga', 12, 2);
+
+            // SNAPSHOT DISKON
+            $table->integer('diskon_persen')->default(0);
+            $table->decimal('potongan', 12, 2)->default(0);
+
+            // HARGA SETELAH DISKON PER ITEM
+            $table->decimal('harga_final', 12, 2)->default(0);
+
+            // TOTAL * QTY
             $table->decimal('subtotal', 12, 2);
+
             $table->timestamps();
         });
     }
+
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('transaksi');
+        // TADI SALAH DROP TABLE
+        Schema::dropIfExists('transaksi_detail');
     }
 };

@@ -13,6 +13,9 @@ class TransaksiDetail extends Model
         'id_menu',
         'qty',
         'harga',
+        'diskon_persen',
+        'potongan',
+        'harga_final',
         'subtotal'
     ];
 

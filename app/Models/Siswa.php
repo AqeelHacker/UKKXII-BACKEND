@@ -10,6 +10,9 @@ class Siswa extends Model
     use HasFactory;
 
     protected $table = 'siswa';
+    protected $primaryKey = 'id'; // atau 'id_siswa' jika primary key-nya id_siswa
+    public $incrementing = true;
+    protected $keyType = 'int';
 
     protected $fillable = [
         'nama_siswa',

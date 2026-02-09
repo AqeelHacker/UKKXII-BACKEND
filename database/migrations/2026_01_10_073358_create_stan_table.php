@@ -16,6 +16,7 @@ return new class extends Migration
         $table->string('nama_stan', 100);
         $table->string('nama_pemilik', 100);
         $table->string('telp', 20)->nullable();
+        $table->string('foto')->nullable();
         $table->foreignId('id_user')
               ->constrained('users')
               ->onDelete('cascade');
